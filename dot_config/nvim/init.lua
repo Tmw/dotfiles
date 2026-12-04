@@ -376,14 +376,12 @@ require("lazy").setup({
       local builtin = require("telescope.builtin")
 
       local git_files_with_untracked = function()
-        local opts = {
-          show_untracked = true,
-        }
+        local opts = { show_untracked = true }
         require("telescope.builtin").git_files(opts)
       end
 
       vim.keymap.set("n", "<leader>gf", git_files_with_untracked, { desc = "Search [G]it [F]iles" })
-      vim.keymap.set("n", "<C-p>", git_files_with_untracked, { desc = "[S]earch [F]iles" })
+      vim.keymap.set("n", "<C-p>", builtin.find_files, { desc = "[S]earch [F]iles" })
 
       vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
       vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
@@ -434,7 +432,7 @@ require("lazy").setup({
       },
     },
   },
-  { "Bilal2453/luvit-meta",           lazy = true },
+  { "Bilal2453/luvit-meta", lazy = true },
   {
     -- Main LSP Configuration
     "neovim/nvim-lspconfig",
