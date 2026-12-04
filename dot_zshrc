@@ -154,5 +154,8 @@ export GOPATH="$HOME/go"
 export GOBIN="$GOPATH/bin"
 export PATH="$GOPATH/bin:$PATH"
 
+# setup ~/.local/bin in path
+export PATH="$PATH:$HOME/.local/bin"
+
 # Setup 1password SSH agent
 export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock

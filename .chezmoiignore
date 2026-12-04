@@ -1,1 +1,5 @@
-.config/k9s/
+# k9s: only the config and skins are synced; the rest is machine-specific
+.config/k9s/*
+!.config/k9s/config.yaml
+!.config/k9s/skins
+!.config/k9s/skins/**
