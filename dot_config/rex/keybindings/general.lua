@@ -10,6 +10,7 @@ end
 tmux_prefix("s", "session.switch")
 tmux_prefix("p", "client.palette.toggle")
 tmux_prefix("z", "pane.zoom")
+tmux_prefix("c", "client.mode.enter", { name = "copy" })
 
 -- Prefix twice sends a real ctrl+a to the terminal (start of line), like tmux
 -- send-prefix. It is a function binding, so it writes to the terminal directly.
