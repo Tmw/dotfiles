@@ -1,7 +1,6 @@
 -- Keys bound to a Rex action, incl. the tmux-style ctrl+a prefix.
 
 local PREFIX = "ctrl+a"
-
 -- tmux-style prefix binding: tmux_prefix("z", "pane.zoom") binds ctrl+a>z.
 -- `action` is a Rex action name (with optional `args`) or a Lua function.
 local function tmux_prefix(key, action, args)
@@ -20,10 +19,10 @@ tmux_prefix("ctrl+a", function(ctx, ev)
 end)
 
 -- h/j/k/l moves the pane (same as alt+shift+cmd+arrow)
-tmux_prefix("h", "pane.move.left")
-tmux_prefix("j", "pane.move.down")
-tmux_prefix("k", "pane.move.up")
-tmux_prefix("l", "pane.move.right")
+tmux_prefix("ctrl+h", "pane.move.left")
+tmux_prefix("ctrl+j", "pane.move.down")
+tmux_prefix("ctrl+k", "pane.move.up")
+tmux_prefix("ctrl+l", "pane.move.right")
 
 -- f floats the pane, m minimizes the floating pane
 tmux_prefix("f", "pane.float")

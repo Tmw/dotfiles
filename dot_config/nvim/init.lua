@@ -29,7 +29,7 @@ vim.o.wrap = false
 
 -- enable "global" statusline,
 -- statusline spanning underneath multiple splits
-vim.opt.laststatus = 3
+vim.opt.laststatus = 0
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = "a"
