@@ -116,41 +116,6 @@ end, { silent = true, desc = "Show diagnostic float" })
 -- or just use <C-\><C-n> to exit terminal mode
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
--- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
-
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
---
---  See `:help wincmd` for a list of all window commands
---
---  Inside Rex, when there is no split in that direction, ask Rex to move focus to
---  the neighbouring pane. The Rex side (~/.config/rex/keybindings/neovim_navigate.lua) passes these keys
---  through to nvim while it is the foreground program.
-local function navigate(key, wincmd, direction, desc)
-  vim.keymap.set("n", key, function()
-    local win = vim.api.nvim_get_current_win()
-    vim.cmd("wincmd " .. wincmd)
-    if vim.env.REX_SESSION and vim.api.nvim_get_current_win() == win then
-      vim.system({
-        "rex", "api", "call", "-s", vim.env.REX_SESSION,
-        "session.focus_direction",
-        vim.json.encode({ direction = direction, wrap = false }),
-      })
-    end
-  end, { silent = true, desc = desc })
-end
-navigate("<C-h>", "h", "left", "Move focus to the left window or Rex pane")
-navigate("<C-l>", "l", "right", "Move focus to the right window or Rex pane")
-navigate("<C-j>", "j", "down", "Move focus to the lower window or Rex pane")
-navigate("<C-k>", "k", "up", "Move focus to the upper window or Rex pane")
-
--- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
-
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
 --  See `:help vim.highlight.on_yank()`
@@ -219,20 +184,20 @@ require("lazy").setup({
       },
     },
   },
+  {
+    -- this is a fork of https://github.com/baggiponte/rex-navigator.nvim
+    -- because the original doesn't support REX_BLOCK yet.
+    'RicardoRyn/rex-navigator.nvim',
+    main = 'rex-navigator',
+    lazy = false,
+    opts = {
+      mappings = true, -- install Ctrl-h/j/k/l in normal mode
+      terminal = true, -- also install terminal-mode navigation
+      wrap = true,     -- wrap around Rex panes at the outer layout edge
+      -- rex_cmd = '/absolute/path/to/rex', -- override automatic CLI discovery
+    },
+  },
 
-  -- NOTE: Plugins can also be configured to run Lua code when they are loaded.
-  --
-  -- This is often very useful to both group configuration, as well as handle
-  -- lazy loading plugins that don't need to be loaded immediately at startup.
-  --
-  -- For example, in the following configuration, we use:
-  --  event = 'VimEnter'
-  --
-  -- which loads which-key before all the UI elements are loaded. Events can be
-  -- normal autocommands events (`:help autocmd-events`).
-  --
-  -- Then, because we use the `opts` key (recommended), the configuration runs
-  -- after the plugin has been loaded as `require(MODULE).setup(opts)`.
 
   {                     -- Useful plugin to show you pending keybinds.
     "folke/which-key.nvim",
