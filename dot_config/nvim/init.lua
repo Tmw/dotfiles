@@ -93,9 +93,15 @@ vim.opt.scrolloff = 0
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+-- Clear highlights on search and (Neovim 0.13+) multicursors when pressing <Esc>
+-- in normal mode. Neovim's own multicursor clear key is CTRL-L, but that is used
+-- to navigate Rex panes (rex-navigator.nvim), so clearing lives on <Esc> instead.
+--  See `:help hlsearch` and `:help mcursor-clear`
+vim.keymap.set("n", "<Esc>", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd.nohlsearch()
+end, { desc = "Clear search highlight and multicursors" })
 
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
