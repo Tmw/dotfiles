@@ -18,7 +18,7 @@ vim.g.have_nerd_font = true
 --  Experiment for yourself to see if you like it!
 vim.opt.relativenumber = true
 vim.o.number = true
-vim.opt.colorcolumn = { 80 }
+vim.opt.colorcolumn = { "80" }
 
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
@@ -185,9 +185,7 @@ require("lazy").setup({
     },
   },
   {
-    -- this is a fork of https://github.com/baggiponte/rex-navigator.nvim
-    -- because the original doesn't support REX_BLOCK yet.
-    'RicardoRyn/rex-navigator.nvim',
+    'baggiponte/rex-navigator.nvim',
     main = 'rex-navigator',
     lazy = false,
     opts = {
